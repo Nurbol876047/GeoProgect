@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoMigration Kazakhstan 3D | Аналитикалық Платформа</title>
+    <meta name="description" content="Қазақстанның көші-қон процестері мен демографиялық өзгерістерін визуализациялауға арналған интерактивті білім беру және зерттеу платформасы.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/style.css?v=5">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            const errDiv = document.createElement('div');
+            errDiv.style.cssText = 'position:fixed;top:0;left:0;z-index:9999;background:red;color:white;padding:10px;';
+            errDiv.innerText = `Error: ${msg}\nLine: ${line}\nCol: ${col}`;
+            document.body.appendChild(errDiv);
+        };
+        window.addEventListener('unhandledrejection', function(event) {
+            const errDiv = document.createElement('div');
+            errDiv.style.cssText = 'position:fixed;top:50px;left:0;z-index:9999;background:orange;color:white;padding:10px;';
+            errDiv.innerText = `Unhandled Promise: ${event.reason}`;
+            document.body.appendChild(errDiv);
+        });
+    </script>
+</head>
+<body>
+    <!-- Background / Globe Container -->
+    <div id="globe-container"></div>
+    
+    <!-- Header -->
+    <header class="glass-panel">
+        <div class="logo">
+            <i class="fa-solid fa-earth-asia"></i>
+            <h1>GeoMigration <span>KZ 3D</span></h1>
+        </div>
+        <nav>
+            <button class="nav-btn active" data-tab="map">
+                <i class="fa-solid fa-map"></i> Карта
+            </button>
+            <button class="nav-btn" data-tab="analytics">
+                <i class="fa-solid fa-chart-pie"></i> Аналитика
+            </button>
+            <button class="nav-btn" data-tab="future">
+                <i class="fa-solid fa-forward-fast"></i> Болжамдар
+            </button>
+        </nav>
+    </header>
+
+    <!-- Sidebar (Left) - Layers & Controls -->
+    <aside class="sidebar left glass-panel">
+        <div class="sidebar-header">
+            <h2>Қабаттар және сүзгілер</h2>
+        </div>
+        <div class="control-group">
+            <h3>Көрсету</h3>
+            <label class="toggle">
+                <input type="checkbox" id="layer-regions" checked>
+                <span class="slider"></span>
+                <span class="label-text">Облыстар</span>
+            </label>
+            <label class="toggle">
+                <input type="checkbox" id="layer-villages" checked>
+                <span class="slider"></span>
+                <span class="label-text">Ауылдар мен қалалар</span>
+            </label>
+            <label class="toggle">
+                <input type="checkbox" id="layer-migration" checked>
+                <span class="slider"></span>
+                <span class="label-text">Көші-қон ағындары</span>
+            </label>
+        </div>
+
+        <div class="control-group">
+            <h3>Географиялық талдау</h3>
+            <label class="toggle">
+                <input type="checkbox" id="layer-density">
+                <span class="slider"></span>
+                <span class="label-text">Халық тығыздығы</span>
+            </label>
+            <label class="toggle">
+                <input type="checkbox" id="layer-economy">
+                <span class="slider"></span>
+                <span class="label-text">Экономикалық аймақтар</span>
+            </label>
+            <label class="toggle">
+                <input type="checkbox" id="layer-climate">
+                <span class="slider"></span>
+                <span class="label-text">Климат</span>
+            </label>
+        </div>
+
+        <div class="legend">
+            <h3>Елді мекендердің мәртебесі</h3>
+            <div class="legend-item"><span class="dot green"></span> Даму</div>
+            <div class="legend-item"><span class="dot yellow"></span> Тұрақтылық</div>
+            <div class="legend-item"><span class="dot orange"></span> Төмендеу</div>
+            <div class="legend-item"><span class="dot red"></span> Критикалық</div>
+            <div class="legend-item"><span class="dot black"></span> Жойылып кеткен</div>
+        </div>
+    </aside>
+
+    <!-- Sidebar (Right) - AI Analyst & Stats -->
+    <aside class="sidebar right glass-panel">
+        <div class="sidebar-header">
+            <h2>ЖИ Аналитигі</h2>
+            <i class="fa-solid fa-robot"></i>
+        </div>
+        <div class="ai-chat">
+            <div class="chat-messages" id="ai-messages">
+                <div class="message ai">
+                    Сәлем! Мен сенің ЖИ-көмекшіңмін. Мен ауылдарда неліктен халық саны азайып жатқанын, қай аймақтар тез өсіп келе жатқанын және көші-қонның негізгі себептерін айта аламын. Менен сұра!
+                </div>
+            </div>
+            <div class="chat-input">
+                <select id="ai-questions">
+                    <option value="" disabled selected>Сұрақты таңдаңыз...</option>
+                    <option value="q1">Неліктен халық саны азаюда?</option>
+                    <option value="q2">Қай аймақтар тұрғындарын жоғалтуда?</option>
+                    <option value="q3">Қай облыстар тез өсуде?</option>
+                    <option value="q4">Көші-қонның жиі кездесетін себептері?</option>
+                </select>
+                <button id="ai-ask"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+        <div class="quick-stats">
+            <h3>Статистика (Ағымдағы жыл)</h3>
+            <div class="stat-box">
+                <span class="stat-label">ҚР халқы</span>
+                <span class="stat-value" id="stat-total">20,000,000</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Урбанизация</span>
+                <span class="stat-value" id="stat-urban">62%</span>
+            </div>
+            <div class="chart-container-small">
+                <canvas id="mini-migration-chart"></canvas>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- Modal: Village Card -->
+    <div id="village-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2 id="modal-title">Название</h2>
+                <span id="modal-region" class="badge">Регион</span>
+                <span id="modal-type" class="badge" style="background: rgba(139, 92, 246, 0.2); color: #8b5cf6;">Тип</span>
+                <span id="modal-status" class="badge" style="background: rgba(34, 197, 94, 0.2); color: #22c55e;">Статус</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-col">
+                    <div class="modal-info">
+                        <p><i class="fa-solid fa-users"></i> Халық саны: <strong id="modal-population">0</strong></p>
+                        <p><i class="fa-solid fa-arrow-right-arrow-left"></i> Көші-қон теңгерімі: <strong id="modal-migration">0</strong></p>
+                        <p><i class="fa-solid fa-location-dot"></i> Координаталар: <span id="modal-coords"></span></p>
+                    </div>
+                    <h3>Халық санының динамикасы</h3>
+                    <div class="chart-container" style="height: 150px;">
+                        <canvas id="population-chart"></canvas>
+                    </div>
+                </div>
+                <div class="modal-col">
+                    <h3>Көші-қон себептері</h3>
+                    <div class="chart-container">
+                        <canvas id="reasons-chart"></canvas>
+                    </div>
+                    <h3>Сипаттамасы</h3>
+                    <p id="modal-history" class="history-text">Сипаттамасы...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-analytics" class="tab-content hidden glass-panel analytics-dashboard">
+        <div class="dashboard-header">
+            <h2>Ауылдық елді мекендердің аналитикасы</h2>
+            <div class="dashboard-controls">
+                <input type="text" id="analytics-search" placeholder="Ауылды іздеу...">
+                <select id="analytics-region-filter">
+                    <option value="all">Барлық облыстар</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 1. Сводка -->
+        <div class="summary-cards">
+            <div class="card">
+                <h4>Жалпы ауылдар саны</h4>
+                <div class="value" id="stat-total-villages">0</div>
+            </div>
+            <div class="card">
+                <h4>Ауыл халқы</h4>
+                <div class="value" id="stat-rural-pop">0</div>
+                <div class="trend positive" id="stat-rural-trend">+0%</div>
+            </div>
+            <div class="card">
+                <h4>Ауыл халқының үлесі</h4>
+                <div class="value" id="stat-rural-share">0%</div>
+            </div>
+            <div class="card">
+                <h4>Жойылып бара жатқан ауылдар</h4>
+                <div class="value text-red" id="stat-dying-villages">0</div>
+            </div>
+            <div class="card">
+                <h4>Дамушы ауылдар</h4>
+                <div class="value text-green" id="stat-dev-villages">0</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- 2. Демография -->
+            <div class="dashboard-panel">
+                <h3>Демография динамикасы (1991-2025)</h3>
+                <div class="chart-wrapper"><canvas id="chart-demo-trend"></canvas></div>
+            </div>
+            <div class="dashboard-panel">
+                <h3>Ауылдардың мәртебесі бойынша үлесі</h3>
+                <div class="chart-wrapper"><canvas id="chart-status-pie"></canvas></div>
+            </div>
+            <div class="dashboard-panel">
+                <h3>Жас ерекшелігі</h3>
+                <div class="chart-wrapper"><canvas id="chart-age-dist"></canvas></div>
+            </div>
+            <div class="dashboard-panel">
+                <h3>Көші-қон теңгерімі (Аймақтар бойынша)</h3>
+                <div class="chart-wrapper"><canvas id="chart-migration-balance"></canvas></div>
+            </div>
+
+            <!-- 3. Экология & Инфраструктура -->
+            <div class="dashboard-panel span-2">
+                <h3>Экология және Инфрақұрылым көрсеткіштері</h3>
+                <div class="chart-wrapper"><canvas id="chart-eco-infra"></canvas></div>
+            </div>
+        </div>
+
+        <!-- 5. Детальная таблица -->
+        <div class="dashboard-panel full-width">
+            <h3>Толық мәліметтер кестесі</h3>
+            <div class="table-container">
+                <table id="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Атауы</th>
+                            <th>Облыс</th>
+                            <th>Халық (2025)</th>
+                            <th>Мәртебесі</th>
+                            <th>Эко Индекс</th>
+                            <th>Инфра Индекс</th>
+                            <th>Өзгеріс</th>
+                            <th>Картадан көру</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Rows populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <div id="tab-future" class="tab-content hidden glass-panel analytics-dashboard">
+        <div class="dashboard-header">
+            <h2>2050 жылға дейінгі демографиялық болжамдар</h2>
+            <div class="dashboard-controls" id="scenario-controls">
+                <button class="btn-scenario active" data-scenario="base">Базалық</button>
+                <button class="btn-scenario" data-scenario="optimistic">Оптимистік</button>
+                <button class="btn-scenario" data-scenario="pessimistic">Пессимистік</button>
+            </div>
+        </div>
+
+        <div class="future-timeline-slider">
+            <div style="display:flex; justify-content:space-between; color:#94a3b8; font-size:12px;">
+                <span>2025</span><span>2030</span><span>2040</span><span>2050</span>
+            </div>
+            <input type="range" id="future-slider" min="2025" max="2050" step="5" value="2050" style="width: 100%;">
+            <div style="text-align: center; margin-top: 10px; font-size: 18px; color: #38bdf8; font-weight: bold;">Таңдалған жыл: <span id="future-year-display">2050</span></div>
+        </div>
+
+        <!-- AI Insights -->
+        <div class="ai-insights-block" style="background: rgba(15,23,42,0.8); border: 1px solid #38bdf8; padding: 20px; border-radius: 12px; display: flex; gap: 15px; align-items: flex-start;">
+            <i class="fa-solid fa-robot fa-2x" style="color: #38bdf8;"></i>
+            <div id="ai-insight-text" style="color: #cbd5e1; font-size: 15px; line-height: 1.5;">
+                Қазіргі қарқынмен, 2050 жылға қарай ауыл халқы 15%-ға қысқарады, ал урбанизация 75%-ға жетеді. Егер инфрақұрылымға инвестиция салынбаса, ауылдардың 30%-ы жойылу қаупінде.
+            </div>
+        </div>
+
+        <div class="dashboard-grid" style="margin-top: 20px;">
+            <!-- Прогноз населения -->
+            <div class="dashboard-panel span-2">
+                <h3>Ауыл халқының болжамы (2025-2050)</h3>
+                <div class="chart-wrapper"><canvas id="chart-future-pop"></canvas></div>
+            </div>
+
+            <!-- Прогноз урбанизации -->
+            <div class="dashboard-panel">
+                <h3>Урбанизация деңгейінің болжамы</h3>
+                <div class="chart-wrapper"><canvas id="chart-future-urban"></canvas></div>
+            </div>
+
+            <!-- Риск исчезновения -->
+            <div class="dashboard-panel">
+                <h3>Жойылу қаупі бар ауылдар үлесі</h3>
+                <div class="chart-wrapper"><canvas id="chart-future-risk"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Рейтинг регионов -->
+        <div class="dashboard-panel full-width">
+            <h3>Аймақтар бойынша тәуекелдер мен әлеует рейтингі (2050)</h3>
+            <div class="table-container">
+                <table id="future-regions-table">
+                    <thead>
+                        <tr>
+                            <th>Облыс</th>
+                            <th>Халық саны (Болжам)</th>
+                            <th>Қауіпті ауылдар саны</th>
+                            <th>Негізгі тенденция</th>
+                            <th>ЖИ Түсініктемесі</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 15px; text-align: right;">
+                <button id="btn-show-future-map" class="btn-view-map" style="font-size: 14px; padding: 10px 20px; background: rgba(56, 189, 248, 0.2);"><i class="fa-solid fa-earth-americas"></i> 2050 жылғы қауіпті ауылдарды картадан көру</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <h2>3D ортасын инициализациялау...</h2>
+    </div>
+
+    <!-- Scripts -->
+    <script src="./js/main.js?v=3" type="module"></script>
+</body>
+</html>

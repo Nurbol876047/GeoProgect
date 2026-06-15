@@ -1,0 +1,144 @@
+        {
+            id: 'shymkent', type: 'city', name: 'Шымкент', region: 'г. Шымкент', lat: 42.3155, lng: 69.5869,
+            history: {"1991":600000,"1995":660000,"2000":780000,"2005":900000,"2010":1020000,"2015":1080000,"2020":1140000,"2025":1200000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. г. Шымкент. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'karaganda', type: 'city', name: 'Караганда', region: 'Карагандинская область', lat: 49.8019, lng: 73.1021,
+            history: {"1991":250000,"1995":275000,"2000":325000,"2005":375000,"2010":425000,"2015":450000,"2020":475000,"2025":500000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Карагандинская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'aktobe', type: 'city', name: 'Актобе', region: 'Актюбинская область', lat: 50.2839, lng: 57.167,
+            history: {"1991":265000,"1995":291500,"2000":344500,"2005":397500,"2010":450500,"2015":477000,"2020":503500,"2025":530000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Актюбинская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'taraz', type: 'city', name: 'Тараз', region: 'Жамбылская область', lat: 42.9, lng: 71.3667,
+            history: {"1991":180000,"1995":198000,"2000":234000,"2005":270000,"2010":306000,"2015":324000,"2020":342000,"2025":360000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Жамбылская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'pavlodar', type: 'city', name: 'Павлодар', region: 'Павлодарская область', lat: 52.3, lng: 76.9667,
+            history: {"1991":165000,"1995":181500,"2000":214500,"2005":247500,"2010":280500,"2015":297000,"2020":313500,"2025":330000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Павлодарская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'oskemen', type: 'city', name: 'Усть-Каменогорск', region: 'Восточно-Казахстанская область', lat: 49.95, lng: 82.6167,
+            history: {"1991":170000,"1995":187000,"2000":221000,"2005":255000,"2010":289000,"2015":306000,"2020":323000,"2025":340000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Восточно-Казахстанская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'semey', type: 'city', name: 'Семей', region: 'Область Абай', lat: 50.4111, lng: 80.2275,
+            history: {"1991":175000,"1995":192500,"2000":227500,"2005":262500,"2010":297500,"2015":315000,"2020":332500,"2025":350000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Область Абай. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'atyrau', type: 'city', name: 'Атырау', region: 'Атырауская область', lat: 47.1167, lng: 51.8833,
+            history: {"1991":155000,"1995":170500,"2000":201500,"2005":232500,"2010":263500,"2015":279000,"2020":294500,"2025":310000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Атырауская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'kostanay', type: 'city', name: 'Костанай', region: 'Костанайская область', lat: 53.2167, lng: 63.6167,
+            history: {"1991":125000,"1995":137500,"2000":162500,"2005":187500,"2010":212500,"2015":225000,"2020":237500,"2025":250000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Костанайская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'kyzylorda', type: 'city', name: 'Кызылорда', region: 'Кызылординская область', lat: 44.8333, lng: 65.5,
+            history: {"1991":120000,"1995":132000,"2000":156000,"2005":180000,"2010":204000,"2015":216000,"2020":228000,"2025":240000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Кызылординская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'uralsk', type: 'city', name: 'Уральск', region: 'Западно-Казахстанская область', lat: 51.2333, lng: 51.3667,
+            history: {"1991":115000,"1995":126500,"2000":149500,"2005":172500,"2010":195500,"2015":207000,"2020":218500,"2025":230000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Западно-Казахстанская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'petropavlovsk', type: 'city', name: 'Петропавловск', region: 'Северо-Казахстанская область', lat: 54.8833, lng: 69.1167,
+            history: {"1991":110000,"1995":121000,"2000":143000,"2005":165000,"2010":187000,"2015":198000,"2020":209000,"2025":220000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Северо-Казахстанская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'aktau', type: 'city', name: 'Актау', region: 'Мангистауская область', lat: 43.65, lng: 51.15,
+            history: {"1991":100000,"1995":110000,"2000":130000,"2005":150000,"2010":170000,"2015":180000,"2020":190000,"2025":200000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Мангистауская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'kokshetau', type: 'city', name: 'Кокшетау', region: 'Акмолинская область', lat: 53.2833, lng: 69.3833,
+            history: {"1991":75000,"1995":82500,"2000":97500,"2005":112500,"2010":127500,"2015":135000,"2020":142500,"2025":150000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Акмолинская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'taldykorgan', type: 'city', name: 'Талдыкорган', region: 'Область Жетысу', lat: 45.0167, lng: 78.3667,
+            history: {"1991":72500,"1995":79750,"2000":94250,"2005":108750,"2010":123250,"2015":130500,"2020":137750,"2025":145000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Область Жетысу. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'turkestan', type: 'city', name: 'Туркестан', region: 'Туркестанская область', lat: 43.3, lng: 68.25,
+            history: {"1991":90000,"1995":99000,"2000":117000,"2005":135000,"2010":153000,"2015":162000,"2020":171000,"2025":180000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Туркестанская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'zhezkazgan', type: 'city', name: 'Жезказган', region: 'Область Улытау', lat: 47.7833, lng: 67.7,
+            history: {"1991":45000,"1995":49500,"2000":58500,"2005":67500,"2010":76500,"2015":81000,"2020":85500,"2025":90000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Область Улытау. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        },
+        {
+            id: 'konaev', type: 'city', name: 'Конаев', region: 'Алматинская область', lat: 43.8833, lng: 77.0833,
+            history: {"1991":35000,"1995":38500,"2000":45500,"2005":52500,"2010":59500,"2015":63000,"2020":66500,"2025":70000},
+            reasons: { economy: 40, work: 30, infra: 20, climate: 10 },
+            desc: 'Административный центр. Алматинская область. Развивающаяся инфраструктура.',
+            img: 'https://images.unsplash.com/photo-1580214346146-24d402ceec61?auto=format&fit=crop&w=400&q=80',
+            migration_balance: '+5000'
+        }
