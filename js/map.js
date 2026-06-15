@@ -16,7 +16,7 @@ const spriteMap = new Map();
 let activeLayers = {
     'layer-regions': true,
     'layer-villages': true,
-    'layer-migration': true,
+    'layer-migration': false,
     'layer-density': false,
     'layer-economy': false,
     'layer-climate': false
